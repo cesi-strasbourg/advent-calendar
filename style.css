@@ -221,3 +221,21 @@ dialog::backdrop { background: rgba(34, 34, 34, .75); }
 .fond-f .footer { padding-top: 110px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='96'%3E%3Cg fill='%23CFE3E3'%3E%3Cpath d='M36 6L56 40H46L62 68H10L26 40H16Z'/%3E%3Crect x='32' y='68' width='8' height='12'/%3E%3Cpath d='M112 26L128 52H120L132 74H92L104 52H96Z'/%3E%3Crect x='109' y='74' width='7' height='10'/%3E%3C/g%3E%3C/svg%3E") repeat-x center bottom / 150px 96px; margin-top: 8px; }
 .fond-f .footer p { position: relative; margin: 0; padding-bottom: 6px; }
 .fond-c .footer, .fond-c .footer a { color: var(--black); }
+
+/* Badges */
+.medals { border: 2px solid var(--black); border-radius: var(--radius); padding: 14px; background: #fff; }
+.medals-title { margin: 0 0 10px; color: var(--teal); font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-weight: 700; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+.medals-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.medal { display: block; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; }
+.medal img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.medal.locked img { filter: grayscale(1); opacity: .28; }
+.medal:focus-visible { outline: 3px solid var(--black); outline-offset: 2px; }
+.medals-text { margin: 10px 0 0; font-size: .92rem; line-height: 1.35; }
+.demo-sep { font-weight: 700; margin-left: 8px; }
+.b-card { overflow: visible; }
+.b-close { position: absolute; top: 10px; right: 10px; z-index: 2; }
+.b-body { padding: 26px 22px 22px; text-align: center; }
+.b-img { display: block; width: min(240px, 62vw); height: auto; margin: 6px auto 8px; }
+.b-title { margin: 0 0 6px; font-size: 1.4rem; line-height: 1.2; }
+.b-text { margin: 0 0 18px; color: var(--grey); }
+.b-btns { display: flex; flex-direction: column; gap: 10px; }
