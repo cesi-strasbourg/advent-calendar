@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les 24 portes du CESI · Noël vu par les métiers</title>
+  <meta name="description" content="24 devinettes, 24 métiers : découvre chaque jour une porte ouverte sur les formations du campus CESI de Strasbourg.">
+  <meta property="og:title" content="Les 24 portes du CESI · Noël vu par les métiers">
+  <meta property="og:description" content="Une devinette par jour, un métier à découvrir. Et toi, quelle porte vas-tu ouvrir ?">
+  <meta property="og:type" content="website">
+  <!-- og:start -->
+  <meta property="og:url" content="https://cesi-strasbourg.github.io/advent-calendar/"><meta property="og:image" content="https://cesi-strasbourg.github.io/advent-calendar/assets/og/accueil.png">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- og:end -->
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Motifs (dessinés en traits, colorés par le CSS de chaque tuile) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="m-tree" viewBox="0 0 64 64"><path d="M32 7 18 25h8L14 42h12v10h12V42h12L38 25h8z"/><circle style="fill:var(--acc)" cx="32" cy="7" r="3.5"/><circle style="fill:var(--acc)" cx="25" cy="38" r="2.5"/><circle style="fill:var(--acc)" cx="39" cy="35" r="2.5"/></symbol>
+      <symbol id="m-gift" viewBox="0 0 64 64"><rect x="12" y="28" width="40" height="26" rx="2"/><rect style="fill:var(--acc)" x="9" y="20" width="46" height="9" rx="2"/><path d="M32 20v34"/><path d="M32 20c-4-12-18-10-14-3 2 3 8 3 14 3zM32 20c4-12 18-10 14-3-2 3-8 3-14 3z"/></symbol>
+      <symbol id="m-star" viewBox="0 0 64 64"><path d="M32 7l7.5 16.5L57 25l-13 12 4 18-16-9-16 9 4-18L7 25l17.5-1.5z"/><circle style="fill:var(--acc)" cx="32" cy="32" r="4.5"/></symbol>
+      <symbol id="m-mug" viewBox="0 0 64 64"><path d="M14 22h30v18a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z"/><path d="M44 27h4a6 6 0 0 1 0 12h-4"/><path d="M22 8c-3 3 3 5 0 9M32 8c-3 3 3 5 0 9"/><path style="fill:var(--acc)" d="M14 22h30v7H14z"/></symbol>
+      <symbol id="m-cane" viewBox="0 0 64 64"><path d="M40 57V24a10 10 0 0 0-20 0" stroke-width="9"/><path d="M40 57V24a10 10 0 0 0-20 0" stroke-width="9" stroke="var(--bg)" stroke-dasharray="4 6" stroke-linecap="butt"/></symbol>
+      <symbol id="m-flake" viewBox="0 0 64 64"><path d="M32 6v52M9.5 19l45 26M54.5 19l-45 26"/><path d="M26 11l6 6 6-6M26 53l6-6 6 6"/><circle style="fill:var(--acc)" cx="32" cy="32" r="5"/></symbol>
+      <symbol id="m-bauble" viewBox="0 0 64 64"><path d="M32 8v8"/><rect style="fill:var(--acc)" x="27" y="15" width="10" height="7" rx="1.5"/><circle cx="32" cy="40" r="17"/><path d="M16 37q16 10 32 0M17 47q15 8 30 0"/></symbol>
+      <symbol id="m-hat" viewBox="0 0 64 64"><path d="M13 44C14 24 26 12 42 14c8 1 10 8 10 30z"/><circle style="fill:var(--acc)" cx="46" cy="11" r="5.5"/><rect style="fill:var(--acc)" x="9" y="42" width="46" height="11" rx="5.5"/></symbol>
+      <symbol id="m-stocking" viewBox="0 0 64 64"><path d="M22 8h20v26l10 8c5 5-1 14-8 11L27 45c-4-2-5-6-5-10z"/><rect style="fill:var(--acc)" x="19" y="8" width="26" height="9" rx="2"/></symbol>
+      <symbol id="m-house" viewBox="0 0 64 64"><path d="M9 34L32 13l23 21"/><path d="M15 31v23h34V31"/><rect style="fill:var(--acc)" x="27" y="40" width="10" height="14" rx="1"/><path d="M42 22v-8h6v14"/></symbol>
+      <symbol id="m-holly" viewBox="0 0 64 64"><path d="M32 38C20 38 10 30 14 20c9 1 16 8 18 18zM32 38c12 0 22-8 18-18-9 1-16 8-18 18z"/><circle style="fill:var(--acc)" cx="26" cy="46" r="4.5"/><circle style="fill:var(--acc)" cx="38" cy="46" r="4.5"/><circle style="fill:var(--acc)" cx="32" cy="54" r="4.5"/></symbol>
+      <symbol id="m-mitten" viewBox="0 0 64 64"><path d="M20 56V30c0-12 6-20 14-20s10 8 10 16v6l6-5c4-3 8 1 5 5l-9 12v12z"/><rect style="fill:var(--acc)" x="18" y="46" width="28" height="10" rx="2"/></symbol>
+      <symbol id="u-lock" viewBox="0 0 64 64"><rect x="14" y="28" width="36" height="26" rx="5"/><path d="M22 28v-8a10 10 0 0 1 20 0v8"/></symbol>
+      <symbol id="u-check" viewBox="0 0 64 64"><path d="M14 34l12 12 24-26" stroke-width="7"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="demo" id="demo" hidden>
+    <label>Simuler la date du jour :
+      <input type="date" id="demo-date" min="2026-11-25" max="2026-12-31">
+    </label>
+    <button type="button" id="demo-reset">Date réelle</button>
+    <button type="button" id="demo-clear">Réinitialiser la progression</button>
+  </div>
+
+  <div class="layout">
+    <aside class="panel">
+      <div class="panel-top">
+      <div class="panel-inner">
+      <header class="hero">
+        <div class="hero-top">
+          <img class="logo" src="assets/logo-cesi.png" alt="CESI, école d'ingénieurs" width="115" height="54">
+          <p class="campus"><small>Campus de</small><strong>Strasbourg</strong></p>
+        </div>
+        <h1>Les 24 <span class="hl">portes</span> du CESI</h1>
+        <p class="subtitle">Noël vu par les métiers : une devinette par jour, un métier à découvrir.</p>
+        <div class="progress">
+          <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+          <p id="progress" aria-live="polite"></p>
+        </div>
+      </header>
+
+      <section class="today" id="today" aria-label="Porte du jour"></section>
+      <a class="event" id="event" target="_blank" rel="noopener" hidden></a>
+      </div>
+      </div>
+
+      <div class="deco" aria-hidden="true">
+        <svg class="motif d1" viewBox="0 0 64 64"><use href="#m-tree"/></svg>
+        <svg class="motif d2" viewBox="0 0 64 64"><use href="#m-gift"/></svg>
+        <svg class="motif d3" viewBox="0 0 64 64"><use href="#m-cane"/></svg>
+        <svg class="motif d4" viewBox="0 0 64 64"><use href="#m-flake"/></svg>
+      </div>
+    </aside>
+
+    <main>
+      <section class="grid" id="grid" aria-label="Calendrier de l'avent"></section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>Maquette · contenus provisoires · <a href="https://strasbourg.cesi.fr/" target="_blank" rel="noopener">strasbourg.cesi.fr</a></p>
+  </footer>
+
+  <dialog id="modal" aria-labelledby="m-title">
+    <article class="card" id="m-card">
+      <header class="m-bar">
+        <div class="m-tile" id="m-tile"></div>
+        <p class="m-day" id="m-day"></p>
+        <button type="button" class="close" id="m-close" aria-label="Fermer">×</button>
+      </header>
+
+      <div class="m-body">
+        <p class="m-kicker">La devinette</p>
+        <h2 id="m-title" class="m-riddle"></h2>
+
+        <div class="actions" id="m-actions">
+          <button type="button" class="btn ghost" id="m-hint-btn">Un indice</button>
+          <button type="button" class="btn primary" id="m-reveal-btn">Révéler la réponse</button>
+        </div>
+        <p class="hint" id="m-hint" hidden></p>
+
+        <div class="answer" id="m-answer" hidden>
+          <p class="a-tag">Réponse</p>
+          <p class="job" id="m-job"></p>
+          <span class="chip" id="m-chip"></span>
+          <p class="blurb" id="m-blurb"></p>
+          <a class="btn primary block" id="m-link" target="_blank" rel="noopener">Découvrir les formations →</a>
+        </div>
+      </div>
+
+      <footer class="share" id="m-share" hidden>
+        <p class="share-label">Partage cette énigme</p>
+        <div class="share-btns">
+          <a class="btn linkedin" id="m-linkedin" target="_blank" rel="noopener">Partager sur LinkedIn</a>
+          <button type="button" class="btn ghost" id="m-copy">Copier le lien</button>
+        </div>
+      </footer>
+    </article>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
