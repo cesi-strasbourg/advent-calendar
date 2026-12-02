@@ -223,14 +223,20 @@ dialog::backdrop { background: rgba(34, 34, 34, .75); }
 .fond-c .footer, .fond-c .footer a { color: var(--black); }
 
 /* Badges */
-.medals { border: 2px solid var(--black); border-radius: var(--radius); padding: 14px; background: #fff; }
-.medals-title { margin: 0 0 10px; color: var(--teal); font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-weight: 700; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+.medals { background: var(--black); color: #fff; border-radius: var(--radius); padding: 16px 18px 18px; }
+.medals-title { margin: 0 0 12px; color: var(--yellow); font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-weight: 700; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
 .medals-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.medal { display: block; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; }
+.medal { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; aspect-ratio: 1; color: #fff; font-family: Arial, "Liberation Sans", Helvetica, sans-serif; }
 .medal img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
-.medal.locked img { filter: grayscale(1); opacity: .28; }
-.medal:focus-visible { outline: 3px solid var(--black); outline-offset: 2px; }
-.medals-text { margin: 10px 0 0; font-size: .92rem; line-height: 1.35; }
+.medal.locked { border: 2px dashed rgba(255, 255, 255, .5); }
+.medal.locked strong { font-size: 1.25rem; line-height: 1; }
+.medal.locked span { margin-top: 3px; font-size: .55rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.medal.locked:hover { border-color: #fff; }
+.medal:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.medals-bar { height: 7px; margin: 16px 0 10px; border-radius: 4px; background: rgba(255, 255, 255, .25); overflow: hidden; }
+.medals-bar span { display: block; height: 100%; width: 0; background: var(--yellow); transition: width .5s ease; }
+.medals-text { margin: 0; font-size: .95rem; line-height: 1.35; }
+.medals-text strong { font-weight: 800; }
 .demo-sep { font-weight: 700; margin-left: 8px; }
 .b-card { overflow: visible; }
 .b-close { position: absolute; top: 10px; right: 10px; z-index: 2; }
