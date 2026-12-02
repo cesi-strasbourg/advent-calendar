@@ -250,7 +250,7 @@
     return state.opened.filter(function (n) { return n <= u; }).length;
   }
   function renderMedals(nb) {
-    var box = $("medals"), lv = levelOf(nb);
+    var box = $("medals"), lv = levelOf(nb), done = lv >= A.badges.length;
     box.textContent = "";
     box.appendChild(el("p", "medals-title", "Mes badges"));
     var row = el("div", "medals-row");
@@ -259,9 +259,14 @@
       var btn = el("button", "medal" + (got ? "" : " locked"));
       btn.type = "button";
       btn.setAttribute("aria-label", got ? "Badge " + b.name + ", obtenu" : "Badge " + b.name + ", à débloquer avec " + b.n + " portes ouvertes");
-      var img = document.createElement("img");
-      img.src = b.img; img.alt = ""; img.width = 90; img.height = 90;
-      btn.appendChild(img);
+      if (got) {
+        var img = document.createElement("img");
+        img.src = b.img; img.alt = ""; img.width = 90; img.height = 90;
+        btn.appendChild(img);
+      } else {
+        btn.appendChild(el("strong", "", b.n));
+        btn.appendChild(el("span", "", "portes"));
+      }
       btn.addEventListener("click", function () {
         if (got) openBadge(i);
         else toast("Encore " + (b.n - nb) + " porte" + (b.n - nb > 1 ? "s" : "") + " à ouvrir pour ce badge.");
@@ -269,13 +274,21 @@
       row.appendChild(btn);
     });
     box.appendChild(row);
-    var msg;
-    if (lv >= A.badges.length) msg = "Bravo, tu as débloqué tous les badges !";
+    var next = done ? null : A.badges[lv];
+    var track = el("div", "medals-bar");
+    track.setAttribute("aria-hidden", "true");
+    var fill = document.createElement("span");
+    fill.style.width = (done ? 100 : Math.round(nb / next.n * 100)) + "%";
+    track.appendChild(fill);
+    box.appendChild(track);
+    var p = el("p", "medals-text");
+    if (done) p.textContent = "Bravo, tu as débloqué tous les badges !";
     else {
-      var nx = A.badges[lv], left = nx.n - nb;
-      msg = (lv === 0 ? "Ouvre " : "Encore ") + left + " porte" + (left > 1 ? "s" : "") + " pour le badge « " + nx.name + " ».";
+      var left = next.n - nb;
+      p.appendChild(el("strong", "", nb + " / " + next.n));
+      p.appendChild(document.createTextNode(" · " + (lv === 0 ? "ouvre " : "encore ") + left + " porte" + (left > 1 ? "s" : "") + " pour le badge « " + next.name + " »."));
     }
-    box.appendChild(el("p", "medals-text", msg));
+    box.appendChild(p);
   }
 
   var bmodal = $("bmodal"), bcurrent = 0;
