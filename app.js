@@ -32,7 +32,7 @@
   function isTodayDoor(n) { return phase() === "during" && unlockedDay() === n; }
 
   /* ---------- Progression (localStorage, tolérant aux erreurs) ---------- */
-  var state = { opened: [], revealed: [] };
+  var state = { opened: [], revealed: [], seen: 0 };
   function load() {
     try {
       var raw = localStorage.getItem(KEY);
@@ -40,6 +40,7 @@
         var s = JSON.parse(raw);
         state.opened = Array.isArray(s.opened) ? s.opened : [];
         state.revealed = Array.isArray(s.revealed) ? s.revealed : [];
+        state.seen = +s.seen || 0;
       }
     } catch (e) { /* stockage indisponible : on continue en mémoire */ }
   }
@@ -144,6 +145,7 @@
     var u = unlockedDay();
     var nb = state.opened.filter(function (n) { return n <= u; }).length;
     renderToday();
+    renderMedals(nb);
     renderEvent();
     $("bar").style.width = Math.round(nb / 24 * 100) + "%";
     var p = $("progress");
@@ -236,13 +238,87 @@
     openModal(n); // la grille est redessinée à la fermeture
   }
 
+
+  /* ---------- Badges (6, 12, 18, 24 portes ouvertes) ---------- */
+  function levelOf(nb) {
+    var lv = 0;
+    A.badges.forEach(function (b, i) { if (nb >= b.n) lv = i + 1; });
+    return lv; // 0 = aucun badge, 1 à 4 sinon
+  }
+  function openedCount() {
+    var u = unlockedDay();
+    return state.opened.filter(function (n) { return n <= u; }).length;
+  }
+  function renderMedals(nb) {
+    var box = $("medals"), lv = levelOf(nb);
+    box.textContent = "";
+    box.appendChild(el("p", "medals-title", "Mes badges"));
+    var row = el("div", "medals-row");
+    A.badges.forEach(function (b, i) {
+      var got = i < lv;
+      var btn = el("button", "medal" + (got ? "" : " locked"));
+      btn.type = "button";
+      btn.setAttribute("aria-label", got ? "Badge " + b.name + ", obtenu" : "Badge " + b.name + ", à débloquer avec " + b.n + " portes ouvertes");
+      var img = document.createElement("img");
+      img.src = b.img; img.alt = ""; img.width = 90; img.height = 90;
+      btn.appendChild(img);
+      btn.addEventListener("click", function () {
+        if (got) openBadge(i);
+        else toast("Encore " + (b.n - nb) + " porte" + (b.n - nb > 1 ? "s" : "") + " à ouvrir pour ce badge.");
+      });
+      row.appendChild(btn);
+    });
+    box.appendChild(row);
+    var msg;
+    if (lv >= A.badges.length) msg = "Bravo, tu as débloqué tous les badges !";
+    else {
+      var nx = A.badges[lv], left = nx.n - nb;
+      msg = (lv === 0 ? "Ouvre " : "Encore ") + left + " porte" + (left > 1 ? "s" : "") + " pour le badge « " + nx.name + " ».";
+    }
+    box.appendChild(el("p", "medals-text", msg));
+  }
+
+  var bmodal = $("bmodal"), bcurrent = 0;
+  function openBadge(i) {
+    var b = A.badges[i];
+    bcurrent = i;
+    $("b-img").src = b.img;
+    $("b-img").alt = "Badge " + b.name;
+    $("b-title").textContent = "Badge « " + b.name + " »";
+    $("b-text").textContent = "Tu as ouvert " + b.n + " porte" + (b.n > 1 ? "s" : "") + " sur 24. Bravo !";
+    $("b-dl").href = b.img;
+    $("b-dl").setAttribute("download", "badge-cesi-" + b.n + "-portes.png");
+    $("b-linkedin").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(siteBase() + "badge-" + b.n + "/");
+    if (!bmodal.open) bmodal.showModal();
+  }
+  // Nouveau palier atteint : on l'annonce une fois, quand aucune autre fenêtre n'est ouverte
+  function checkBadge() {
+    var lv = levelOf(openedCount());
+    if (lv > state.seen && !modal.open && !bmodal.open) {
+      state.seen = lv; save();
+      openBadge(lv - 1);
+    }
+  }
+  $("b-close").addEventListener("click", function () { bmodal.close(); });
+  bmodal.addEventListener("click", function (e) { if (e.target === bmodal) bmodal.close(); });
+  bmodal.addEventListener("close", function () { checkBadge(); });
+  $("b-copy").addEventListener("click", function () {
+    var u = siteBase() + "badge-" + A.badges[bcurrent].n + "/";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(u).then(function () { toast("Lien copié !"); }, function () { toast(u); });
+    } else { toast(u); }
+  });
+
   /* ---------- Fenêtre ---------- */
   var modal = $("modal"), current = null;
 
+  function siteBase() {
+    var b = A.baseUrl && A.baseUrl.indexOf("COMPTE") < 0 ? A.baseUrl : (location.origin + location.pathname.replace(/[^\/]*$/, ""));
+    return b.replace(/\/?$/, "/");
+  }
   function shareUrl(n) {
     // Page de partage statique (balises Open Graph pour LinkedIn), générée par tools/build.py
-    var base = A.baseUrl && A.baseUrl.indexOf("COMPTE") < 0 ? A.baseUrl : (location.origin + location.pathname.replace(/[^\/]*$/, ""));
-    return base.replace(/\/?$/, "/") + "jour-" + n + "/";
+    return siteBase() + "jour-" + n + "/";
   }
 
   function showAnswer(n) {
@@ -289,6 +365,7 @@
     current = null;
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     render(); // met à jour l'état des portes
+    checkBadge();
   });
   modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
   $("m-close").addEventListener("click", closeModal);
@@ -326,13 +403,23 @@
 
   /* ---------- Barre de démo (?demo=1) ---------- */
   function setupDemo() {
-    if (!params.has("demo")) return;
+    if (!params.has("demo") && !window.AVENT_PROTO) return;
     $("demo").hidden = false;
     var inp = $("demo-date");
     if (simulated) inp.value = simulated.getFullYear() + "-" + String(simulated.getMonth() + 1).padStart(2, "0") + "-" + String(simulated.getDate()).padStart(2, "0");
     inp.addEventListener("change", function () { simulated = parseISO(inp.value); render(); });
     $("demo-reset").addEventListener("click", function () { simulated = null; inp.value = ""; render(); });
-    $("demo-clear").addEventListener("click", function () { state = { opened: [], revealed: [] }; save(); render(); });
+    $("demo-clear").addEventListener("click", function () { state = { opened: [], revealed: [], seen: 0 }; save(); render(); });
+    document.querySelectorAll("[data-open]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var n = +b.dataset.open;
+        simulated = new Date(A.year, 11, 25); // toutes les portes accessibles
+        inp.value = "";
+        state.opened = []; for (var d = 1; d <= n; d++) state.opened.push(d);
+        state.seen = levelOf(n - 1); // pour voir l'annonce du palier qui vient d'être franchi
+        save(); render(); checkBadge();
+      });
+    });
   }
 
   /* ---------- Démarrage ---------- */
@@ -342,6 +429,7 @@
   setupDemo();
   render();
   handleHash();
+  if (!/^#jour-/.test(location.hash)) checkBadge();
   window.addEventListener("hashchange", handleHash);
   [mqWide, mqMid].forEach(function (mq) {
     if (mq.addEventListener) mq.addEventListener("change", render); else mq.addListener(render);
