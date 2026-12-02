@@ -43,6 +43,8 @@
     </label>
     <button type="button" id="demo-reset">Date réelle</button>
     <button type="button" id="demo-clear">Réinitialiser la progression</button>
+    <span class="demo-sep">Tester les badges :</span>
+    <button type="button" data-open="5">5</button><button type="button" data-open="6">6</button><button type="button" data-open="11">11</button><button type="button" data-open="12">12</button><button type="button" data-open="17">17</button><button type="button" data-open="18">18</button><button type="button" data-open="23">23</button><button type="button" data-open="24">24</button>
   </div>
 
   <div class="layout">
@@ -63,6 +65,7 @@
       </header>
 
       <section class="today" id="today" aria-label="Porte du jour"></section>
+      <section class="medals" id="medals" aria-label="Mes badges"></section>
       <a class="event" id="event" target="_blank" rel="noopener" hidden></a>
       </div>
       </div>
@@ -81,7 +84,7 @@
   </div>
 
   <footer class="footer">
-    <p><a href="https://strasbourg.cesi.fr/" target="_blank" rel="noopener">strasbourg.cesi.fr</a></p>
+    <p>Les 24 portes du CESI · Campus de Strasbourg · <a href="https://strasbourg.cesi.fr/" target="_blank" rel="noopener">strasbourg.cesi.fr</a></p>
   </footer>
 
   <dialog id="modal" aria-labelledby="m-title">
@@ -118,6 +121,23 @@
           <button type="button" class="btn ghost" id="m-copy">Copier le lien</button>
         </div>
       </footer>
+    </article>
+  </dialog>
+
+  <dialog id="bmodal" aria-labelledby="b-title">
+    <article class="card b-card">
+      <button type="button" class="close b-close" id="b-close" aria-label="Fermer">×</button>
+      <div class="b-body">
+        <p class="m-kicker">Nouveau badge</p>
+        <img class="b-img" id="b-img" alt="" width="240" height="240">
+        <h2 id="b-title" class="b-title"></h2>
+        <p class="b-text" id="b-text"></p>
+        <div class="b-btns">
+          <a class="btn primary" id="b-dl" download>Télécharger le badge</a>
+          <a class="btn linkedin" id="b-linkedin" target="_blank" rel="noopener">Partager sur LinkedIn</a>
+          <button type="button" class="btn ghost" id="b-copy">Copier le lien</button>
+        </div>
+      </div>
     </article>
   </dialog>
 
