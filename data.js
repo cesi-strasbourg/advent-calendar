@@ -11,6 +11,13 @@ window.AVENT = {
     where: "Campus de Strasbourg",
     url: "https://www.cesi.fr/jpo/"
   },
+  // Badges : débloqués quand N portes sont ouvertes (images générées par tools/build.py)
+  badges: [
+    { n: 6,  name: "Curieux·se",       img: "assets/badges/badge-6.png" },
+    { n: 12, name: "Éclaireur·se",     img: "assets/badges/badge-12.png" },
+    { n: 18, name: "Découvreur·se",    img: "assets/badges/badge-18.png" },
+    { n: 24, name: "Explorateur·rice", img: "assets/badges/badge-24.png" }
+  ],
   // Jours du calendrier ; l'ordre d'affichage est mélangé à chaque chargement de la page
   order: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],
   // Tuiles doubles, par POSITION affichée (0 = première tuile), selon le nombre de colonnes
