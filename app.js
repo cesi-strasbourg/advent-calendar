@@ -210,11 +210,11 @@
     var body = el("div", "ev-body");
     body.appendChild(el("p", "ev-kicker", ev.title));
     body.appendChild(el("p", "ev-main", weekday.charAt(0).toUpperCase() + weekday.slice(1) + " " + ev.day + " " + month));
-    body.appendChild(el("p", "ev-sub", ev.where + " · " + when));
+    body.appendChild(el("p", "ev-sub", (ev.where ? ev.where + " · " : "") + when));
     box.appendChild(date);
     box.appendChild(body);
     box.appendChild(el("span", "ev-arrow", "→"));
-    box.setAttribute("aria-label", ev.title + ", " + weekday + " " + ev.day + " " + month + ", " + ev.where);
+    box.setAttribute("aria-label", ev.title + ", " + weekday + " " + ev.day + " " + month + (ev.where ? ", " + ev.where : ""));
     box.hidden = false;
   }
 
@@ -340,7 +340,7 @@
     $("m-job").textContent = data.job;
     $("m-blurb").textContent = data.blurb;
     $("m-link").href = data.url || A.siteUrl;
-    $("m-link").textContent = (data.final ? "Découvrir les formations du campus" : "Découvrir les formations") + " →";
+    $("m-link").textContent = (data.final ? "Découvrir les formations CESI" : "Découvrir les formations") + " →";
     $("m-answer").hidden = false;
     $("m-actions").hidden = true;
     $("m-hint").hidden = true;
