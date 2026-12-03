@@ -3,12 +3,12 @@ window.AVENT = {
   year: 2026,
   // URL publique du site (GitHub Pages), à renseigner puis relancer tools/build.py
   baseUrl: "https://cesi-strasbourg.github.io/advent-calendar/",
-  siteUrl: "https://strasbourg.cesi.fr/",
+  siteUrl: "https://www.cesi.fr/",
   // Journée portes ouvertes affichée dans le panneau (disparaît le lendemain)
   event: {
     year: 2026, month: 12, day: 5,
     title: "Journée portes ouvertes",
-    where: "Campus de Strasbourg",
+    where: "Tous les Campus",
     url: "https://www.cesi.fr/jpo/"
   },
   // Badges : débloqués quand N portes sont ouvertes (images générées par tools/build.py)
